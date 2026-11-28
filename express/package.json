@@ -5,7 +5,7 @@
   "devDependencies": {},
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "dev": "nodemon query.js"
+    "dev": "nodemon body.js"
   },
   "dependencies": {
     "express": "^5.3.0"
