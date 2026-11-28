@@ -2,8 +2,10 @@ const express = require("express");
 
 const app = express();
 
-app.use(express.json()) // its a middleware that parse the body 
-app.use(express.urlencoded()) // its a middleware that parse the body 
+app.use(express.json()); // its a middleware that parse the body
+app.use(express.urlencoded()); // its a middleware that parse the body
+
+//*** these middleware logics will applies on all routes */
 
 app.use((req, res, next) => {
   console.log("middleware 1");
@@ -15,7 +17,8 @@ app.use((req, res, next) => {
   next();
 });
 
-app.use( // we can use middlewares inside one app.use
+app.use(
+  // we can use middlewares inside one app.use
   (req, res, next) => {
     console.log("middleware 3");
     next();
