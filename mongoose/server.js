@@ -14,22 +14,26 @@ app.get("/", (req, res) => {
         `);
 });
 
-app.post("/create", async (req, res) => {
-  const { title, body } = req.body;
-  const result = await BlogModel.create({ title, body });
+app.post("/create", async (req, res, next) => {
+  try {
+    const { title, body } = req.body;
+    const result = await BlogModel.create({ title, body });
 
-  res.send(result);
-  //{
-  //    "title": "Blog 1 - title",
-  //    "body": "Blog 1 - body",
-  //    "show": false,
-  //    "likes": 0,
-  //    "bookmarks": [],
-  //    "_id": "6b0d8e8e0367b9cb15745cf3",
-  //    "createdAt": "2026-11-30T14:56:14.152Z",
-  //    "updatedAt": "2026-11-30T14:56:14.152Z",
-  //    "__v": 0
-  //}
+    res.send(result);
+    //{
+    //    "title": "Blog 1 - title",
+    //    "body": "Blog 1 - body",
+    //    "show": false,
+    //    "likes": 0,
+    //    "bookmarks": [],
+    //    "_id": "6b0d8e8e0367b9cb15745cf3",
+    //    "createdAt": "2026-11-30T14:56:14.152Z",
+    //    "updatedAt": "2026-11-30T14:56:14.152Z",
+    //    "__v": 0
+    //}
+  } catch (error) {
+    next(error);
+  }
 });
 
 //Error handling

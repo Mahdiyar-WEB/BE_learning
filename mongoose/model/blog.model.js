@@ -3,7 +3,7 @@ const { Schema, model } = require("mongoose");
 //create blog schema
 const BlogSchema = new Schema(
   {
-    title: { type: String, required: true },
+    title: { type: String, required: true, trim: true },
     body: { type: String, required: true },
     show: { type: Boolean, default: false },
     likes: { type: Number, default: 0 },
