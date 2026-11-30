@@ -1,3 +1,4 @@
 ORM/ODM is a tool that we can write for example JS to work with DB
+//* its most used for security reasons and schemas
 ORM =>  for relational DB's like SQL
 ODM =>  for non relational DB's like MongoDB
