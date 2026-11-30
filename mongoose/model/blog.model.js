@@ -15,7 +15,7 @@ const BlogSchema = new Schema(
 );
 
 //create blog model
-const BlogModel = model("blog", BlogSchema);
+const BlogModel = model("blog", BlogSchema); // it will add s in the end of model name to create collection in db => blogs
 
 module.exports = {
   BlogModel,
