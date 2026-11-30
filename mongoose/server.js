@@ -1,5 +1,6 @@
 const express = require("express");
-const { notFound, globalError } = require("./util/error");
+const { notFound, globalError } = require("./middleware/error");
+require("./config/mongo.config"); // connect to DB using mongoose
 
 const app = express();
 
