@@ -1,5 +1,6 @@
 const express = require("express");
 const { notFound, globalError } = require("./middleware/error");
+const { BlogModel } = require("./model/blog.model");
 require("./config/mongo.config"); // connect to DB using mongoose
 
 const app = express();
@@ -7,7 +8,29 @@ const app = express();
 app.use(express.json());
 app.use(express.urlencoded());
 
-app.get("/", (req, res) => {});
+app.get("/", (req, res) => {
+  res.send(`try this routes: 
+        /create with POST method to create blog
+        `);
+});
+
+app.post("/create", async (req, res) => {
+  const { title, body } = req.body;
+  const result = await BlogModel.create({ title, body });
+
+  res.send(result);
+  //{
+  //    "title": "Blog 1 - title",
+  //    "body": "Blog 1 - body",
+  //    "show": false,
+  //    "likes": 0,
+  //    "bookmarks": [],
+  //    "_id": "6b0d8e8e0367b9cb15745cf3",
+  //    "createdAt": "2026-11-30T14:56:14.152Z",
+  //    "updatedAt": "2026-11-30T14:56:14.152Z",
+  //    "__v": 0
+  //}
+});
 
 //Error handling
 app.use(notFound);
