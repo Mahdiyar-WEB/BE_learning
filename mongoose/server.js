@@ -104,6 +104,31 @@ app.get("/blogs{/:id}", async (req, res, next) => {
   }
 });
 
+app.delete("/blogs", async (req, res, next) => {
+  try {
+    const blogsId = req.body;
+    const result = await BlogModel.deleteMany({ _id: { $in: blogsId } });
+
+    res.send(result);
+  } catch (error) {
+    next(error);
+  }
+});
+
+app.delete("/blogs{/:id}", async (req, res, next) => {
+  try {
+    const { id } = req.params;
+    if (!isValidObjectId(id))
+      throw { status: 400, message: "blog id is not valid" };
+    const result = await BlogModel.deleteOne({ _id: id });
+
+    res.send(result);
+  } catch (error) {
+    next(error);
+  }
+});
+
+
 //Error handling
 app.use(notFound);
 app.use(globalError);
