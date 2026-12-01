@@ -2,6 +2,7 @@ const express = require("express");
 const { notFound, globalError } = require("./middleware/error");
 const { BlogModel } = require("./model/blog.model");
 const { isValidObjectId } = require("mongoose");
+const omitEmpty = require("omit-empty");
 require("./config/mongo.config"); // connect to DB using mongoose
 
 const app = express();
@@ -128,6 +129,28 @@ app.delete("/blogs{/:id}", async (req, res, next) => {
   }
 });
 
+app.put("/blogs{/:id}", async (req, res, next) => {
+  try {
+    const { id } = req.params;
+    
+    const newBlogData = omitEmpty(req.body);
+
+    if (!isValidObjectId(id))
+      throw { status: 400, message: "blog id is not valid" };
+
+    const blog = await BlogModel.findOne({ _id: id });
+    if (!!blog === false)
+      throw { status: 400, message: "there is no blog with this id" };
+
+    Object.assign(blog, newBlogData);
+
+    blog.save();
+
+    res.send(blog);
+  } catch (error) {
+    next(error);
+  }
+});
 
 //Error handling
 app.use(notFound);
