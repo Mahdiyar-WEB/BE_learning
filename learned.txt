@@ -1,0 +1,9 @@
+Node.JS
+Nodemon
+Express.JS
+morgan middleware to receive HTTP request information
+camelcase-keys middleware to convert keys to uppercase
+RegExp
+MongoDB and Mongoose
+omit-empty package to delete falsy values from object
+multi-party package to receive buffers from multi party form and save it
