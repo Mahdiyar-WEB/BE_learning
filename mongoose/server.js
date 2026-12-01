@@ -157,6 +157,31 @@ app.put("/blogs{/:id}", async (req, res, next) => {
   }
 });
 
+// update one with updateOne()
+app.patch("/blogs{/:id}", async (req, res, next) => {
+  try {
+    const { id } = req.params;
+
+    const newBlogData = omitEmpty(req.body);
+
+    if (!isValidObjectId(id))
+      throw { status: 400, message: "blog id is not valid" };
+
+    const result = await BlogModel.updateOne(
+      { _id: id },
+      {
+        $set: newBlogData,
+      },
+    );
+    if (result.matchedCount === 0)
+      throw { status: 400, message: "did not find any blog with this id" };
+
+    res.send(result);
+  } catch (error) {
+    next(error);
+  }
+});
+
 //Error handling
 app.use(notFound);
 app.use(globalError);
