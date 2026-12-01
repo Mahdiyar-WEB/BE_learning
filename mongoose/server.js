@@ -58,6 +58,38 @@ app.post("/new", async (req, res, next) => {
   }
 });
 
+app.post("/insertMany", async (req, res, next) => {
+  try {
+    const blogs = req.body;
+    const result = await BlogModel.insertMany(blogs);
+
+    res.send(result);
+    //{
+    //    "title": "Blog 1 - title",
+    //    "body": "Blog 1 - body",
+    //    "show": false,
+    //    "likes": 0,
+    //    "bookmarks": [],
+    //    "_id": "6b0d8e8e0367b9cb15745cf3",
+    //    "createdAt": "2026-11-30T14:56:14.152Z",
+    //    "updatedAt": "2026-11-30T14:56:14.152Z",
+    //    "__v": 0
+    //}
+  } catch (error) {
+    next(error);
+  }
+});
+
+app.get("/blogs", async (req, res) => {
+  try {
+    const result = await BlogModel.find({});
+
+    res.send(result);
+  } catch (error) {
+    next(error);
+  }
+});
+
 //Error handling
 app.use(notFound);
 app.use(globalError);
