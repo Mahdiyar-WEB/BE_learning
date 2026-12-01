@@ -1,6 +1,7 @@
 const express = require("express");
 const { notFound, globalError } = require("./middleware/error");
 const { BlogModel } = require("./model/blog.model");
+const { isValidObjectId } = require("mongoose");
 require("./config/mongo.config"); // connect to DB using mongoose
 
 const app = express();
@@ -90,9 +91,11 @@ app.get("/blogs", async (req, res) => {
   }
 });
 
-app.get("/blogs{/:id}", async (req, res) => {
+app.get("/blogs{/:id}", async (req, res, next) => {
   try {
     const { id } = req.params;
+    if (!isValidObjectId(id))
+      throw { status: 400, message: "blog id is not valid" };
     const result = await BlogModel.findOne({ _id: id });
 
     res.send(result);
