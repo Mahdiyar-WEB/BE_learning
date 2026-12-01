@@ -158,6 +158,8 @@ app.put("/blogs{/:id}", async (req, res, next) => {
 });
 
 // update one with updateOne()
+//*** result just return some options like modifiedCount not update blog
+//*** if u want to return updated blog as result use BlogModel.findOneAndUpdate()
 app.patch("/blogs{/:id}", async (req, res, next) => {
   try {
     const { id } = req.params;
@@ -167,14 +169,21 @@ app.patch("/blogs{/:id}", async (req, res, next) => {
     if (!isValidObjectId(id))
       throw { status: 400, message: "blog id is not valid" };
 
-    const result = await BlogModel.updateOne(
+    // const result = await BlogModel.updateOne(
+    //   { _id: id },
+    //   {
+    //     $set: newBlogData,
+    //   },
+    // );
+    // if (result.matchedCount === 0)
+    //   throw { status: 400, message: "did not find any blog with this id" };
+
+    const result = await BlogModel.findOneAndUpdate(
       { _id: id },
       {
         $set: newBlogData,
       },
     );
-    if (result.matchedCount === 0)
-      throw { status: 400, message: "did not find any blog with this id" };
 
     res.send(result);
   } catch (error) {
