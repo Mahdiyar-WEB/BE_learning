@@ -82,6 +82,7 @@ app.post("/insertMany", async (req, res, next) => {
   }
 });
 
+// get all
 app.get("/blogs", async (req, res) => {
   try {
     const result = await BlogModel.find({});
@@ -92,6 +93,7 @@ app.get("/blogs", async (req, res) => {
   }
 });
 
+// get one
 app.get("/blogs{/:id}", async (req, res, next) => {
   try {
     const { id } = req.params;
@@ -105,6 +107,7 @@ app.get("/blogs{/:id}", async (req, res, next) => {
   }
 });
 
+// delete many
 app.delete("/blogs", async (req, res, next) => {
   try {
     const blogsId = req.body;
@@ -116,6 +119,7 @@ app.delete("/blogs", async (req, res, next) => {
   }
 });
 
+// delete one
 app.delete("/blogs{/:id}", async (req, res, next) => {
   try {
     const { id } = req.params;
@@ -129,10 +133,11 @@ app.delete("/blogs{/:id}", async (req, res, next) => {
   }
 });
 
+// update one with document.save()
 app.put("/blogs{/:id}", async (req, res, next) => {
   try {
     const { id } = req.params;
-    
+
     const newBlogData = omitEmpty(req.body);
 
     if (!isValidObjectId(id))
