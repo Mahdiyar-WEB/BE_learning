@@ -90,6 +90,17 @@ app.get("/blogs", async (req, res) => {
   }
 });
 
+app.get("/blogs{/:id}", async (req, res) => {
+  try {
+    const { id } = req.params;
+    const result = await BlogModel.findOne({ _id: id });
+
+    res.send(result);
+  } catch (error) {
+    next(error);
+  }
+});
+
 //Error handling
 app.use(notFound);
 app.use(globalError);
