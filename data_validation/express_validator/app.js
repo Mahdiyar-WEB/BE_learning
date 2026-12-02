@@ -13,7 +13,7 @@ app.use(express.urlencoded());
 
 app.post("/login", loginValidator(), validationError, (req, res, next) => {
   try {
-    res.send('success');
+    res.send(req.body);
   } catch (error) {
     next(error);
   }
@@ -21,7 +21,7 @@ app.post("/login", loginValidator(), validationError, (req, res, next) => {
 
 app.post("/signup", signupValidator(), validationError, (req, res, next) => {
   try {
-    res.send("success");
+    res.send(req.body);
   } catch (error) {
     next(error);
   }
