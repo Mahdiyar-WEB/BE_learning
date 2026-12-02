@@ -1,24 +1,27 @@
 const express = require("express");
 const { notFound, globalError } = require("./middleware/error");
-const { loginValidator } = require("./validators/auth.validator");
-const { validationResult } = require("express-validator");
+const {
+  loginValidator,
+  signupValidator,
+} = require("./validators/auth.validator");
+const validationError = require("./middleware/validationError");
 
 const app = express();
 
 app.use(express.json());
 app.use(express.urlencoded());
 
-app.post("/login", loginValidator(), (req, res, next) => {
+app.post("/login", loginValidator(), validationError, (req, res, next) => {
   try {
-    const validationError = validationResult(req).array();
+    res.send('success');
+  } catch (error) {
+    next(error);
+  }
+});
 
-    if (validationError.length > 0) {
-      const errorMessages = validationError.map((error) => error.msg);
-      let errorObject = { status: 404, message: errorMessages.join(" ") };
-      throw errorObject;
-    }
-
-    res.send(validationError);
+app.post("/signup", signupValidator(), validationError, (req, res, next) => {
+  try {
+    res.send("success");
   } catch (error) {
     next(error);
   }
