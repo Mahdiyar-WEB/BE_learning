@@ -1,71 +1,30 @@
-const { Joi } = require("express-validation");
+const { z } = require("zod");
 
-const loginValidator = {
-  body: Joi.object({
-    email: Joi.string().email().required().messages({
-      "string.email": "Please enter a valid email",
-      "string.empty": "Please enter your email",
-      "any.required": "Please enter your email",
-    }),
+const loginValidator = z.object({
+  email: z.string().email("Please enter valid email"),
+  password: z
+    .string()
+    .min(5, "at least enter 5 character")
+    .max(20, "password should less than 20 character"),
+});
 
-    password: Joi.string()
-      .required()
-      .min(5)
-      .max(20)
-      .pattern(/^[a-z0-9\-_@]+$/i)
-      .messages({
-        "string.empty": "Please enter your password",
-        "any.required": "Please enter your password",
-        "string.min": "Minimum password length should be 5 characters",
-        "string.max": "Maximum password length should be 20 characters",
-        "string.pattern.base":
-          "Your password can only contain letters, numbers, -, _, @",
-      }),
-  }),
-};
-
-const signupValidator = {
-  body: Joi.object({
-    email: Joi.string().email().required().messages({
-      "string.email": "Please enter a valid email",
-      "string.empty": "Please enter your email",
-      "any.required": "Please enter your email",
-    }),
-    fullName: Joi.string()
-      .required()
-      .min(5)
-      .max(20)
-      .pattern(/[a-z]/i)
-      .messages({
-        "string.empty": "Please enter your full name",
-        "any.required": "Please enter your full name",
-        "string.min": "Minimum password length should be 5 characters",
-        "string.max": "Maximum password length should be 20 characters",
-        "string.pattern.base": "Your password can only contain letters",
-      }),
-    password: Joi.string()
-      .required()
-      .min(5)
-      .max(20)
-      .pattern(/^[a-z0-9\-_@]+$/i)
-      .messages({
-        "string.empty": "Please enter your password",
-        "any.required": "Please enter your password",
-        "string.min": "Minimum password length should be 5 characters",
-        "string.max": "Maximum password length should be 20 characters",
-        "string.pattern.base":
-          "Your password can only contain letters, numbers, -, _, @",
-      }),
-    confirmPassword: Joi.string()
-      .required()
-      .valid(Joi.ref("password"))
-      .messages({
-        "string.empty": "Please confirm your password",
-        "any.required": "Please confirm your password",
-        "any.only": "Passwords do not match",
-      }),
-  }),
-};
+const signupValidator = z
+  .object({
+    email: z.string().email("Please enter valid email"),
+    fullName: z
+      .string()
+      .min(5, "fullname should contain at least 5 ch")
+      .max(20, "fullname cannot have more than 20 ch"),
+    password: z
+      .string()
+      .min(5, "at least enter 5 character")
+      .max(20, "password should less than 20 character"),
+    confirmPassword: z.string().min(1, "Please confirm your password"),
+  })
+  .refine((data) => data.password === data.confirmPassword, {
+    message: "Passwords do not match",
+    path: ["confirmPassword"],
+  });
 
 module.exports = {
   loginValidator,
