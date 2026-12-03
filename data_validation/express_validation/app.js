@@ -1,14 +1,16 @@
 const express = require("express");
 const { notFound, globalError } = require("./middleware/error");
+const { validate } = require("express-validation");
+const { loginValidator } = require("./validators/auth.validator");
 
 const app = express();
 
 app.use(express.json());
 app.use(express.urlencoded());
 
-app.post("/login", (req, res, next) => {
+app.post("/login", validate(loginValidator), (req, res, next) => {
   try {
-    
+    res.send(req.body);
   } catch (error) {
     next(error);
   }
