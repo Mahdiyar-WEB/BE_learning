@@ -5,6 +5,7 @@ const {
   signupValidator,
 } = require("./validators/auth.validator");
 const validationError = require("./middleware/validationError");
+const { blogIdValidator } = require("./validators/blog.validator");
 
 const app = express();
 
@@ -26,6 +27,19 @@ app.post("/signup", signupValidator(), validationError, (req, res, next) => {
     next(error);
   }
 });
+
+app.get(
+  "/blogs{/:id}",
+  blogIdValidator(),
+  validationError,
+  (req, res, next) => {
+    try {
+      res.send(req.body);
+    } catch (error) {
+      next(error);
+    }
+  },
+);
 
 app.use(notFound);
 app.use(globalError);
