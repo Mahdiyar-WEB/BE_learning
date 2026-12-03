@@ -8,13 +8,17 @@ const app = express();
 app.use(express.json());
 app.use(express.urlencoded());
 
-app.post("/login", validate(loginValidator), (req, res, next) => {
-  try {
-    res.send(req.body);
-  } catch (error) {
-    next(error);
-  }
-});
+app.post(
+  "/login",
+  validate(loginValidator, { keyByField: true }),
+  (req, res, next) => {
+    try {
+      res.send(req.body);
+    } catch (error) {
+      next(error);
+    }
+  },
+);
 
 app.use(notFound);
 app.use(globalError);
