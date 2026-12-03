@@ -14,7 +14,7 @@ const queryValidator = () => [
   query("sort")
     .optional()
     .isIn(["ASC", "DESC"])
-    .withMessage("Invalid sort option"),
+    .withMessage("Invalid sort value, must be either 'ASC' or 'DESC'"),
 ];
 
 module.exports = {
