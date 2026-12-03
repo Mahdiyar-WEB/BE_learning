@@ -5,7 +5,7 @@ const {
   signupValidator,
 } = require("./validators/auth.validator");
 const validationError = require("./middleware/validationError");
-const { blogIdValidator } = require("./validators/blog.validator");
+const { blogIdValidator, queryValidator } = require("./validators/blog.validator");
 
 const app = express();
 
@@ -31,6 +31,7 @@ app.post("/signup", signupValidator(), validationError, (req, res, next) => {
 app.get(
   "/blogs{/:id}",
   blogIdValidator(),
+  queryValidator(),
   validationError,
   (req, res, next) => {
     try {
