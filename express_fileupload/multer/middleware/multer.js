@@ -29,6 +29,9 @@ const storage = multer.diskStorage({
 
 const fileUpload = multer({
   storage: storage,
+  limits: {
+    fileSize: 1e6, // 1 MB
+  },
 });
 
 module.exports = { fileUpload };
