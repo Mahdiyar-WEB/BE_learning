@@ -8,6 +8,15 @@ app.use(express.json());
 app.use(express.urlencoded());
 app.use("/public", express.static("public/uploads")); //to allow display this route in browser
 
+app.post("/upload/none", fileUpload.none(), (req, res, next) => {
+  //just to handle multi party request in express without sending file, because we need a module to parse multi party requests
+  try {
+    res.send(req.body);
+  } catch (error) {
+    next(error);
+  }
+});
+
 app.post("/upload/single", fileUpload.single("image"), (req, res, next) => {
   //single method for uploading single file and image for name of file
   try {
