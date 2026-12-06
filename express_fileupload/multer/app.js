@@ -8,7 +8,7 @@ app.use(express.json());
 app.use(express.urlencoded());
 app.use("/public", express.static("public/uploads")); //to allow display this route in browser
 
-app.post("/upload", fileUpload.single("image"), (req, res, next) => {
+app.post("/upload/single", fileUpload.single("image"), (req, res, next) => {
   //single method for uploading single file and image for name of file
   try {
     res.send(req.file);
@@ -22,6 +22,38 @@ app.post("/upload", fileUpload.single("image"), (req, res, next) => {
     //     "filename": "icons8-success-192_1796579405446.gif",
     //     "size": 80626
     // }
+  } catch (error) {
+    next(error);
+  }
+});
+
+app.post("/upload/multi", fileUpload.array("image", 5), (req, res, next) => {
+  //array method for uploading multiple files and image for name of file the second arg is maxCount
+  //the format and size validation will apply for each uploaded item
+  try {
+    res.send(req.files);
+    //     [
+    //     {
+    //         "fieldname": "image",
+    //         "originalname": "Games Wallpapers_Downloadha (4).jpg",
+    //         "encoding": "7bit",
+    //         "mimetype": "image/jpeg",
+    //         "path": "public\\uploads\\games-wallpapers_downloadha-(4)_1796583454590.jpg",
+    //         "destination": "public/uploads",
+    //         "filename": "games-wallpapers_downloadha-(4)_1796583454590.jpg",
+    //         "size": 770709
+    //     },
+    //     {
+    //         "fieldname": "image",
+    //         "originalname": "Games Wallpapers_Downloadha (5).jpg",
+    //         "encoding": "7bit",
+    //         "mimetype": "image/jpeg",
+    //         "path": "public\\uploads\\games-wallpapers_downloadha-(5)_1796583454608.jpg",
+    //         "destination": "public/uploads",
+    //         "filename": "games-wallpapers_downloadha-(5)_1796583454608.jpg",
+    //         "size": 962216
+    //     }
+    // ]
   } catch (error) {
     next(error);
   }
