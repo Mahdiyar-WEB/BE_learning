@@ -1,4 +1,3 @@
-const { ValidationError } = require("express-validation");
 
 const notFound = (req, res, next) => {
   res.status(404).json({
@@ -11,13 +10,6 @@ const notFound = (req, res, next) => {
 };
 
 const globalError = (err, req, res, next) => {
-  if (err instanceof ValidationError) {
-    return res.status(err.statusCode).json({
-      statusCode: err.statusCode,
-      message: err.message,
-      details: err.details,
-    });
-  }
   res.status(err.status || 500).json({
     reason: "Internal server error",
     error: {
