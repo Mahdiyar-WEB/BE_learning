@@ -4,17 +4,26 @@ const fs = require("fs");
 
 const storage = multer.diskStorage({
   destination: function (req, file, cb) {
-    fs.mkdirSync("public/uploads", { recursive: true }); //create folder if not exist   
+    fs.mkdirSync("public/uploads", { recursive: true }); //create folder if not exist
     cb(null, "public/uploads"); //uploads folder in public folder
   },
   filename: function (req, file, cb) {
     const ext = path.extname(file.originalname);
-    const filename =
-      file.originalname.replace(ext, "").toLowerCase().split(" ").join("-") +
-      "_" +
-      Date.now() +
-      ext;
-    cb(null, filename);
+    const whiteListFormats = [".png", ".jpg", ".jpeg", ".webp", ".gif"];
+    if (whiteListFormats.includes(ext)) {
+      const filename =
+        file.originalname.replace(ext, "").toLowerCase().split(" ").join("-") +
+        "_" +
+        Date.now() +
+        ext;
+      cb(null, filename);
+    } else {
+      cb(
+        new Error(
+          `only ${whiteListFormats.join(" ").toString()} formats are allowed`,
+        ),
+      );
+    }
   },
 });
 
