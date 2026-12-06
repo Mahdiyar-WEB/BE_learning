@@ -1,6 +1,6 @@
 const express = require("express");
 const { notFound, globalError } = require("./middleware/error");
-const { fileUpload } = require("./middleware/multer");
+const { fileUpload, blogUpload } = require("./middleware/multer");
 
 const app = express();
 
@@ -58,6 +58,23 @@ app.post("/upload/multi", fileUpload.array("image", 5), (req, res, next) => {
     next(error);
   }
 });
+
+app.post(
+  "/upload/multi-fields{/:title}",
+  blogUpload.fields([
+    { name: "bodyImage", maxCount: 3 },
+    { name: "headerImage", maxCount: 1 },
+  ]),
+  (req, res, next) => {
+    //fields method for uploading multiple files with defined max count and name
+    //the format and size validation will apply for each uploaded item
+    try {
+      res.send(req.files);
+    } catch (error) {
+      next(error);
+    }
+  },
+);
 
 app.use(notFound);
 app.use(globalError);
