@@ -84,7 +84,7 @@ app.post(
     }
   },
 );
-
+// also can use fileUpload.any to handle all files without validation
 app.use(notFound);
 app.use(globalError);
 
