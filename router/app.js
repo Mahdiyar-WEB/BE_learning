@@ -1,12 +1,13 @@
 const express = require("express");
 const { notFound, globalError } = require("./middleware/error");
+const allRouters = require("./router");
 
 const app = express();
 
 app.use(express.json());
 app.use(express.urlencoded());
 
-
+app.use(allRouters);
 
 app.use(notFound);
 app.use(globalError);
