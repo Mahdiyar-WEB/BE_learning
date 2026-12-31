@@ -1,29 +1,19 @@
 const { Router } = require("express");
+const {
+  getUser,
+  deleteUser,
+  updateUser,
+  createUser,
+} = require("../controller/user.controller");
 
 const userRouter = Router();
 
-userRouter.get("/", (req, res, next) => {
-  res.send(`success ${req.time}`);
-});
+userRouter.get("/", getUser);
 
-userRouter.get("/all", (req, res, next) => {
-  res.send(`success ${req.time}`);
-});
+userRouter.post("/", createUser);
 
-userRouter.post("/", (req, res, next) => {
-  res.send(`success ${req.time}`);
-});
+userRouter.delete("/", deleteUser);
 
-userRouter.delete("/", (req, res, next) => {
-  res.send(`success ${req.time}`);
-});
-
-userRouter.patch("/", (req, res, next) => {
-  res.send(`success ${req.time}`);
-});
-
-userRouter.put("/", (req, res, next) => {
-  res.send(`success ${req.time}`);
-});
+userRouter.patch("/", updateUser);
 
 module.exports = userRouter;

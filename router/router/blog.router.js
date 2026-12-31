@@ -1,29 +1,19 @@
 const { Router } = require("express");
+const {
+  getBlog,
+  createBlog,
+  deleteBlog,
+  updateBlog,
+} = require("../controller/blog.controller");
 
 const blogRouter = Router();
 
-blogRouter.get("/", (req, res, next) => {
-  res.send(`success ${req.blogTime}`);
-});
+blogRouter.get("/", getBlog);
 
-blogRouter.get("/all", (req, res, next) => {
-  res.send(`success ${req.blogTime}`);
-});
+blogRouter.post("/", createBlog);
 
-blogRouter.post("/", (req, res, next) => {
-  res.send(`success ${req.blogTime}`);
-});
+blogRouter.delete("/", deleteBlog);
 
-blogRouter.delete("/", (req, res, next) => {
-  res.send(`success ${req.blogTime}`);
-});
-
-blogRouter.patch("/", (req, res, next) => {
-  res.send(`success ${req.blogTime}`);
-});
-
-blogRouter.put("/", (req, res, next) => {
-  res.send(`success ${req.blogTime}`);
-});
+blogRouter.patch("/", updateBlog);
 
 module.exports = blogRouter;
