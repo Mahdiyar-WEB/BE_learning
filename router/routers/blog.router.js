@@ -4,7 +4,7 @@ const {
   createBlog,
   deleteBlog,
   updateBlog,
-} = require("../controller/blog.controller");
+} = require("../controllers/blog.controller");
 
 const blogRouter = Router();
 

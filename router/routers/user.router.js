@@ -4,7 +4,7 @@ const {
   deleteUser,
   updateUser,
   createUser,
-} = require("../controller/user.controller");
+} = require("../controllers/user.controller");
 
 const userRouter = Router();
 
