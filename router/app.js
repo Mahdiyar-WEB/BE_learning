@@ -1,6 +1,6 @@
 const express = require("express");
 const { notFound, globalError } = require("./middleware/error");
-const allRouters = require("./router");
+const allRouters = require("./routers");
 
 const app = express();
 
